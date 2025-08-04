@@ -1,0 +1,849 @@
+  <!DOCTYPE html>
+  <html lang="es" data-tema="claro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catálogo Bar</title>
+    <style>
+  header {
+    background-image: url('mi-fondo.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+</style>
+    </style>
+  </head>
+  <body>
+    <button class="modo-toggle" onclick="toggleModoOscuro()">Modo oscuro</button>
+
+    <header id="menu-bar">
+      <h1>Menú del Bar</h1>
+    </header>
+
+    <script>
+      function toggleModoOscuro() {
+        const html = document.documentElement;
+        const modoOscuro = html.getAttribute('data-tema') === 'oscuro';
+        html.setAttribute('data-tema', modoOscuro ? 'claro' : 'oscuro');
+        localStorage.setItem('modoOscuro', !modoOscuro);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const modoOscuroGuardado = localStorage.getItem('modoOscuro') === 'true';
+        document.documentElement.setAttribute('data-tema', modoOscuroGuardado ? 'oscuro' : 'claro');
+      });
+    </script>
+  </body>
+  </html>
+<html lang="es" data-tema="claro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catálogo Bar</title>
+  <style>
+    
+    :root {
+      --bg-claro: #fafafa;
+      --color-texto-claro: #645f5f;
+      --bg-oscuro: #626b6e;
+      --color-texto-oscuro: #e0e0e0;
+      --panel-claro: rgb(184, 190, 207);
+      --panel-oscuro: #1e1e1e;
+      --boton-claro: #3a86ff;
+      --boton-oscuro: #263f64;
+      --borde-input-claro: #ccc;
+      --borde-input-oscuro: #555;
+      --sombra-claro: rgba(0, 0, 0, 0.06);
+      --sombra-oscuro: rgba(0, 0, 0, 0.3);
+      --color-primario: #004080;
+      --color-primario-oscuro: #124061;
+      --color-secundario: #3a4a95;
+      --color-secundario-oscuro:#2d326c;
+    }
+
+    body {
+      background: var(--bg-claro);
+      color: var(--color-texto-claro);
+    }
+
+    html[data-tema="oscuro"] body {
+      background: var(--bg-oscuro);
+      color: var(--color-texto-oscuro);
+    }
+
+    .producto,
+    #panel-carrito,
+    section#horarios,
+    section#ubicacion {
+      background: var(--panel-claro);
+      box-shadow: 0 1px 6px var(--sombra-claro);
+    }
+
+    html[data-tema="oscuro"] .producto,
+    html[data-tema="oscuro"] #panel-carrito,
+    html[data-tema="oscuro"] section#horarios,
+    html[data-tema="oscuro"] section#ubicacion {
+      background: var(--panel-oscuro);
+      box-shadow: 0 1px 6px var(--sombra-oscuro);
+    }
+
+    input,
+    textarea {
+      background: inherit;
+      color: inherit;
+      border: 1px solid var(--borde-input-claro);
+    }
+
+    html[data-tema="oscuro"] input,
+    html[data-tema="oscuro"] textarea {
+      border: 1px solid var(--borde-input-oscuro);
+    }
+
+    h1,
+    h2,
+    h3,
+    .producto h3,
+    #panel-carrito h2,
+    section#horarios h2,
+    section#ubicacion h2 {
+      color: var(--color-primario);
+    }
+
+    html[data-tema="oscuro"] h1,
+    html[data-tema="oscuro"] h2,
+    html[data-tema="oscuro"] h3,
+    html[data-tema="oscuro"] .producto h3,
+    html[data-tema="oscuro"] #panel-carrito h2,
+    html[data-tema="oscuro"] section#horarios h2,
+    html[data-tema="oscuro"] section#ubicacion h2 {
+      color: var(--color-primario-oscuro);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .producto button,
+    #btn-carrito,
+    #cerrar-carrito,
+    #btn-enviar-whatsapp,
+    .modo-toggle {
+      background-color: var(--boton-claro);
+      color: white;
+    }
+
+    html[data-tema="oscuro"] .producto button,
+    html[data-tema="oscuro"] #btn-carrito,
+    html[data-tema="oscuro"] #cerrar-carrito,
+    html[data-tema="oscuro"] #btn-enviar-whatsapp,
+    html[data-tema="oscuro"] .modo-toggle {
+      background-color: var(--boton-oscuro);
+      color: white;
+    }
+
+    #btn-carrito .contador {
+      background: var(--color-secundario);
+    }
+
+    html[data-tema="oscuro"] #btn-carrito .contador {
+      background: var(--color-secundario-oscuro);
+    }
+
+    .modo-toggle {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 999;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <button class="modo-toggle" onclick="toggleModoOscuro()">Modo oscuro</button>
+
+  <script>
+    function toggleModoOscuro() {
+      const html = document.documentElement;
+      const modoOscuro = html.getAttribute('data-tema') === 'oscuro';
+      html.setAttribute('data-tema', modoOscuro ? 'claro' : 'oscuro');
+      localStorage.setItem('modoOscuro', !modoOscuro);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const modoOscuroGuardado = localStorage.getItem('modoOscuro') === 'true';
+      document.documentElement.setAttribute('data-tema', modoOscuroGuardado ? 'oscuro' : 'claro');
+    });
+  </script>
+</body>
+</html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catálogo Bar</title>
+  <style>
+    * {
+      scroll-behavior: smooth;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding-bottom: 80px;
+      background: #dbdbdd;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 30px 20px 15px;
+      text-align: center;
+      background: #679ed1; /* azul muy claro */
+      color: #004080;
+      font-weight: 600;
+      font-size: 2.2rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 2px 8px rgb(0 64 128 / 0.1);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 40px auto 60px;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #004080;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .productos-lista {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .producto {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 1px 6px rgb(0 0 0 / 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .producto:hover {
+      box-shadow: 0 6px 15px rgb(0 0 0 / 0.12);
+    }
+
+    .producto h3 {
+      margin-top: 0;
+      color: #004080;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .producto p {
+      font-weight: 500;
+      font-size: 1rem;
+      color: #555;
+      margin: 10px 0 15px;
+    }
+
+    .producto button {
+      background: #3a86ff;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .producto button:hover {
+      background-color: #2e6fd1;
+    }
+
+    #btn-carrito {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #3a86ff;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 12px 22px;
+      box-shadow: 0 4px 10px rgb(58 134 255 / 0.3);
+      cursor: pointer;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1000;
+      transition: background-color 0.3s;
+    }
+
+    #btn-carrito:hover {
+      background-color: #2e6fd1;
+    }
+
+    #btn-carrito .contador {
+      background: #25d366;
+      border-radius: 50%;
+      padding: 2px 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: white;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    #panel-carrito {
+      position: fixed;
+      top: 60px;
+      right: 20px;
+      width: 340px;
+      max-height: 80vh;
+      background: white;
+      border-radius: 12px;
+      padding: 25px 20px;
+      box-shadow: 0 8px 25px rgb(0 0 0 / 0.12);
+      overflow-y: auto;
+      z-index: 1001;
+    }
+
+    #panel-carrito[hidden] {
+      display: none;
+    }
+
+    #panel-carrito h2 {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #004080;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    #lista-carrito {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 15px;
+      max-height: 220px;
+      overflow-y: auto;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+
+    #lista-carrito li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 1rem;
+      color: #444;
+    }
+
+    #lista-carrito li .precio {
+      margin-left: 10px;
+      color: #004080;
+      font-weight: 600;
+    }
+
+    .btn-eliminar {
+      background: transparent;
+      border: none;
+      font-size: 1.2rem;
+      color: #c00;
+      cursor: pointer;
+      font-weight: 700;
+      line-height: 1;
+      transition: color 0.3s;
+    }
+
+    .btn-eliminar:hover {
+      color: #900;
+    }
+
+    #total {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-top: 15px;
+      text-align: right;
+      color: #004080;
+    }
+
+    #datos-usuario {
+      margin-top: 20px;
+    }
+
+    #datos-usuario label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+      color: #004080;
+      margin-top: 15px;
+      font-size: 0.95rem;
+    }
+
+    #datos-usuario input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      box-sizing: border-box;
+      transition: border-color 0.3s ease;
+    }
+
+    #datos-usuario input:focus {
+      outline: none;
+      border-color: #3a86ff;
+      box-shadow: 0 0 8px rgb(58 134 255 / 0.4);
+    }
+
+    #cerrar-carrito,
+    #btn-enviar-whatsapp {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border-radius: 10px;
+      cursor: pointer;
+      border: none;
+      display: block;
+      transition: background-color 0.3s ease;
+    }
+
+    #cerrar-carrito {
+      background: #ccc;
+      color: #333;
+    }
+
+    #cerrar-carrito:hover {
+      background-color: #aaa;
+    }
+
+    #btn-enviar-whatsapp {
+      background: #25d366;
+      color: white;
+    }
+
+    #btn-enviar-whatsapp:hover {
+      background-color: #1ebe57;
+    }
+
+    section#horarios,
+    section#ubicacion {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+      text-align: center;
+      color: #333;
+    }
+
+    section#horarios h2,
+    section#ubicacion h2 {
+      color: #004080;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    section#horarios p,
+    section#ubicacion p {
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    iframe {
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgb(0 0 0 / 0.1);
+      max-width: 600px;
+      width: 100%;
+      height: 300px;
+    }
+
+    #btn-volver-arriba {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      background: #004080;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 64, 128, 0.3);
+      display: none; /* oculto al inicio */
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s ease;
+      z-index: 999;
+    }
+
+    #btn-volver-arriba:hover {
+      background-color: #003060;
+    }
+  </style>
+</head>
+<body>
+
+  <div style="text-align: center; margin: 20px auto 10px;">
+    <button onclick="document.getElementById('productos-lista').scrollIntoView({behavior: 'smooth'})" style="margin: 8px; padding: 10px 20px; font-weight: bold; background-color: #004080; color: white; border: none; border-radius: 8px; cursor: pointer;">
+      🛍️ Productos
+    </button>
+    <button onclick="document.getElementById('horarios').scrollIntoView({behavior: 'smooth'})" style="margin: 8px; padding: 10px 20px; font-weight: bold; background-color: #004080; color: white; border: none; border-radius: 8px; cursor: pointer;">
+      🕒 Horarios
+    </button>
+    <button onclick="document.getElementById('ubicacion').scrollIntoView({behavior: 'smooth'})" style="margin: 8px; padding: 10px 20px; font-weight: bold; background-color: #004080; color: white; border: none; border-radius: 8px; cursor: pointer;">
+      📍 Ubicación
+    </button>
+  </div>
+
+  <section id="redes-sociales" style="text-align: center; margin: 40px auto; max-width: 800px; padding: 20px 0;">
+    <h2 style="color: #004080; font-weight: 700; margin-bottom: 15px;">Síguenos en redes sociales</h2>
+    <div style="display: flex; justify-content: center; gap: 30px; font-size: 2rem;">
+      <a href="https://www.instagram.com/barterminalsietesoles" target="_blank" rel="noopener" aria-label="Instagram" style="color: #E4405F; text-decoration: none;">📸</a>
+      <a href="https://www.facebook.com/restobarsietesoles" target="_blank" rel="noopener" aria-label="Facebook" style="color: #1877F2; text-decoration: none;">📘</a>
+    </div>
+  </section>
+
+  <main aria-label="Catálogo de productos">
+    <h2>Productos disponibles</h2>
+    <div class="productos-lista" id="productos-lista">
+      <!-- Productos desde JS -->
+    </div>
+  </main>
+
+  <section id="horarios" style="text-align: center; margin-top: 40px;">
+    <h2>Horario de delivery</h2>
+    <p>Lunes a Domingo de 11:00 a 23:30 hs</p>
+  </section>
+
+  <section id="ubicacion" style="text-align: center; margin: 60px auto; max-width: 800px;">
+    <h2>Ubicación</h2>
+    <p style="font-size: 1.1rem;">Nos encontramos dentro de la <strong>Terminal de Ómnibus de Casilda</strong>, en el local <strong>7 Soles</strong>.</p>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d338.2573312631664!2d-61.165575!3d-33.0432463!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b62d8eecf0a67b%3A0xf0ff667addab02af!2s7%20SOLES!5e0!3m2!1ses-419!2sar!4v1722253331113!5m2!1ses-419!2sar"
+      width="100%" height="300" style="border:0; border-radius: 12px; max-width: 600px;"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </section>
+
+  <!-- Botón carrito -->
+  <button id="btn-carrito" aria-haspopup="dialog" aria-expanded="false" aria-controls="panel-carrito" aria-label="Abrir carrito de compras">
+    🛒 Carrito <span class="contador" aria-live="polite" aria-atomic="true">0</span>
+  </button>
+
+  <!-- Panel carrito -->
+  <aside id="panel-carrito" role="dialog" aria-modal="true" aria-labelledby="titulo-carrito" hidden>
+    <h2 id="titulo-carrito">Carrito de compras</h2>
+    <ul id="lista-carrito" aria-live="polite" aria-relevant="additions removals"></ul>
+    <div id="total">Total: $0</div>
+
+    <div id="datos-usuario" aria-label="Formulario para ingresar nombre y dirección">
+      <label for="nombre-cliente">Nombre:</label>
+      <input type="text" id="nombre-cliente" placeholder="Tu nombre" autocomplete="name" />
+      <label for="direccion-cliente">Dirección:</label>
+      <input type="text" id="direccion-cliente" placeholder="Tu dirección" autocomplete="street-address" />
+    </div>
+
+    <div style="margin-top: 20px;">
+      <label for="observaciones" style="font-weight: bold;">Observaciones:</label><br>
+      <textarea id="observaciones" placeholder="Ej: sin cebolla, no funciona el timbre, horario específico, etc." rows="3" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;"></textarea>
+    </div>
+
+    <button id="cerrar-carrito" aria-label="Cerrar carrito">Cerrar</button>
+    <button id="btn-enviar-whatsapp" aria-label="Enviar pedido por WhatsApp">Enviar pedido por WhatsApp</button>
+  </aside>
+
+  <!-- Botón volver arriba -->
+  <button id="btn-volver-arriba" aria-label="Volver arriba" title="Volver arriba">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script>
+    const productos = [
+      { id: 1, nombre: "Empanada Jamón y Queso", precio: 1200 },
+      { id: 2, nombre: "Empanada Carne Salada", precio: 1200 },
+      { id: 3, nombre: "Empanada Pollo", precio: 1300 },
+      { id: 4, nombre: "Empanada Carne Dulce", precio: 1300 },
+      { id: 5, nombre: "Tarta Jamón y Queso", precio: 2200 },
+      { id: 6, nombre: "Tarta Verdura", precio: 2200 },
+      { id: 7, nombre: "Tarta Pollo (porción)", precio: 2400 },
+      { id: 8, nombre: "Miga Cocido y Queso", precio: 6000 },
+      { id: 9, nombre: "Familiar Cocido y Queso", precio: 6000 },
+      { id: 10, nombre: "Miga Crudo y Queso", precio: 8900 },
+      { id: 11, nombre: "Tostado o Carlito", precio: 6500 },
+      { id: 12, nombre: "½ Triple", precio: 4400 },
+      { id: 13, nombre: "½ Tostado Triple Pollo", precio: 6500 },
+      { id: 14, nombre: "½ Tostado Triple Lomo", precio: 8500 },
+      { id: 15, nombre: "½ Gratinado Queso", precio: 3900 },
+      { id: 16, nombre: "½ Gratinado Napolitano", precio: 4000 },
+      { id: 17, nombre: "½ Gratinado Ananá/Palmito", precio: 4900 },
+      { id: 18, nombre: "½ Gratinado Pollo", precio: 5900 },
+      { id: 19, nombre: "½ Gratinado Carlito Especial", precio: 4900 },
+      { id: 20, nombre: "Familiar Primavera", precio: 6200 },
+      { id: 21, nombre: "Torpedo Primavera frío", precio: 6800 },
+      { id: 22, nombre: "Torpedo Primavera caliente con papas fritas", precio: 7500 },
+      { id: 23, nombre: "Hamburguesa Especial", precio: 5800 },
+      { id: 24, nombre: "Torpedo Doble de Hamburguesa Especial", precio: 11500 },
+      { id: 25, nombre: "Familiar Milanesa Especial", precio: 9000 },
+      { id: 26, nombre: "Torpedo Milanesa Especial", precio: 9900 },
+      { id: 27, nombre: "Familiar Lomo Especial", precio: 11000 },
+     { id: 28, nombre: "Torpedo de Lomo Especial", precio: 11500 },
+      { id: 29, nombre: "Pizza Muzza ½", precio: 5300 },
+      { id: 30, nombre: "Pizza Muzza entera", precio: 10500 },
+      { id: 31, nombre: "Pizza Doble Muzza ½", precio: 6000 },
+      { id: 32, nombre: "Pizza Doble Muzza entera", precio: 11800 },
+      { id: 33, nombre: "Pizza Napolitana ½", precio: 5700 },
+      { id: 34, nombre: "Pizza Napolitana entera", precio: 11000 },
+      { id: 35, nombre: "Pizza con Jamón ½", precio: 5900 },
+      { id: 36, nombre: "Pizza con Jamón entera", precio: 11500 },
+      { id: 37, nombre: "Pizza Especial ½", precio: 6200 },
+      { id: 38, nombre: "Pizza Especial entera", precio: 12000 },
+      { id: 39, nombre: "Pizza 4 Quesos ½", precio: 6700 },
+      { id: 40, nombre: "Pizza 4 Quesos entera", precio: 13000 },
+      { id: 41, nombre: "Pizza Cantimpalo ½", precio: 6700 },
+      { id: 42, nombre: "Pizza Cantimpalo entera", precio: 13000 },
+      { id: 43, nombre: "Pizza Roquefort ½", precio: 6700 },
+      { id: 44, nombre: "Pizza Roquefort entera", precio: 13000 },
+      { id: 45, nombre: "Pizza Ananá/Palmito ½", precio: 6700 },
+      { id: 46, nombre: "Pizza Ananá/Palmito entera", precio: 13000 },
+      { id: 47, nombre: "Pizza Pollo al Verdeo ½", precio: 7200 },
+      { id: 48, nombre: "Pizza Pollo al Verdeo entera", precio: 14000 },
+      { id: 49, nombre: "Papas Fritas chica", precio: 4000 },
+      { id: 50, nombre: "Papas Fritas grande", precio: 4500 },
+      { id: 51, nombre: "Papas con salchichas", precio: 6500 },
+      { id: 52, nombre: "Papas con cheddar", precio: 5500 },
+      { id: 53, nombre: "Papas al Puerro", precio: 5500 },
+      { id: 54, nombre: "Puré de papas", precio: 4000 },
+      { id: 55, nombre: "Tortilla chica", precio: 4400 },
+      { id: 56, nombre: "Tortilla grande", precio: 5200 },
+      { id: 57, nombre: "Omeletto pollo con fritas", precio: 5500 },
+      { id: 58, nombre: "Ensalada chica hasta 3 gustos", precio: 2900 },
+      { id: 59, nombre: "Ensalada grande hasta 5 gustos", precio: 3500 },
+      { id: 60, nombre: "Ensalada especial chica", precio: 4200 },
+      { id: 61, nombre: "Ensalada especial grande", precio: 5000 },
+      { id: 62, nombre: "Milanesa de carne o pollo", precio: 8200 },
+      { id: 63, nombre: "Milanesa gratinada", precio: 8900 },
+      { id: 64, nombre: "Milanesa Napolitana", precio: 9500 },
+      { id: 65, nombre: "Milanesa a los 4 quesos", precio: 9800 },
+      { id: 66, nombre: "Milanesa con puré (+$300)", precio: 8500 },
+      { id: 67, nombre: "Milanesa con puré calabaza (+$400)", precio: 8600 },
+      { id: 68, nombre: "Ñoquis", precio: 5800 },
+      { id: 69, nombre: "Tallarines", precio: 6000 },
+      { id: 70, nombre: "Ravioles carne y verdura", precio: 6400 },
+      { id: 71, nombre: "Canelones carne y verdura", precio: 6400 },
+      { id: 72, nombre: "Sorrentinos (J y Q)", precio: 6400 },
+      { id: 73, nombre: "Raviolón calabaza", precio: 6400 },
+      { id: 74, nombre: "Boloñesa", precio: 1000 },
+      { id: 75, nombre: "Estofado", precio: 1700 },
+      { id: 76, nombre: "Lomo grillado a la plancha", precio: 8500 },
+      { id: 77, nombre: "Lomo a la crema o mostaza", precio: 10500 },
+      { id: 78, nombre: "Lomo al puerro o champiñón", precio: 11500 },
+      { id: 79, nombre: "Lomo al roquefort", precio: 11500 },
+      { id: 80, nombre: "Lomo especial siete soles", precio: 11500 },
+      { id: 81, nombre: "Lomo a los 4 quesos", precio: 10500 }
+    ];
+
+    // Variables de DOM
+    const listaProductos = document.getElementById("productos-lista");
+    const btnCarrito = document.getElementById("btn-carrito");
+    const panelCarrito = document.getElementById("panel-carrito");
+    const listaCarrito = document.getElementById("lista-carrito");
+    const contadorCarrito = btnCarrito.querySelector(".contador");
+    const totalCarrito = document.getElementById("total");
+    const btnCerrarCarrito = document.getElementById("cerrar-carrito");
+    const btnEnviarWhatsApp = document.getElementById("btn-enviar-whatsapp");
+    const inputNombre = document.getElementById("nombre-cliente");
+    const inputDireccion = document.getElementById("direccion-cliente");
+    const inputObservaciones = document.getElementById("observaciones");
+    const btnVolverArriba = document.getElementById("btn-volver-arriba");
+
+    // Carrito: array de objetos { id, nombre, precio, cantidad }
+    let carrito = [];
+
+    // Cargar productos en DOM
+    function mostrarProductos() {
+      productos.forEach((producto) => {
+        const div = document.createElement("div");
+        div.className = "producto";
+        div.innerHTML = `
+          <h3>${producto.nombre}</h3>
+          <p>Precio: $${producto.precio.toLocaleString()}</p>
+          <button aria-label="Agregar ${producto.nombre} al carrito">Agregar</button>
+        `;
+        const btnAgregar = div.querySelector("button");
+        btnAgregar.addEventListener("click", () => agregarAlCarrito(producto.id));
+        listaProductos.appendChild(div);
+      });
+    }
+
+    // Agregar producto al carrito
+    function agregarAlCarrito(id) {
+      const producto = productos.find((p) => p.id === id);
+      if (!producto) return;
+
+      const itemCarrito = carrito.find((item) => item.id === id);
+      if (itemCarrito) {
+        // Aumentar cantidad si existe
+        itemCarrito.cantidad++;
+      } else {
+        carrito.push({ ...producto, cantidad: 1 });
+      }
+      actualizarCarrito();
+      guardarCarritoLocalStorage();
+    }
+
+    // Actualizar el carrito en el DOM
+    function actualizarCarrito() {
+      listaCarrito.innerHTML = "";
+      let total = 0;
+      carrito.forEach((item) => {
+        total += item.precio * item.cantidad;
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <span>${item.cantidad} x ${item.nombre}</span>
+          <span>
+            <span class="precio">$${(item.precio * item.cantidad).toLocaleString()}</span>
+            <button class="btn-eliminar" aria-label="Eliminar ${item.nombre} del carrito" data-id="${item.id}">&times;</button>
+          </span>
+        `;
+        listaCarrito.appendChild(li);
+      });
+      totalCarrito.textContent = `Total: $${total.toLocaleString()}`;
+      contadorCarrito.textContent = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+
+      // Añadir evento eliminar a botones
+      listaCarrito.querySelectorAll(".btn-eliminar").forEach((btn) =>
+        btn.addEventListener("click", (e) => {
+          const id = parseInt(e.target.getAttribute("data-id"));
+          eliminarDelCarrito(id);
+        })
+      );
+    }
+
+    // Eliminar producto del carrito (reduce cantidad o elimina)
+    function eliminarDelCarrito(id) {
+      const index = carrito.findIndex((item) => item.id === id);
+      if (index !== -1) {
+        if (carrito[index].cantidad > 1) {
+          carrito[index].cantidad--;
+        } else {
+          carrito.splice(index, 1);
+        }
+        actualizarCarrito();
+        guardarCarritoLocalStorage();
+      }
+    }
+
+    // Mostrar/Ocultar panel carrito
+    btnCarrito.addEventListener("click", () => {
+      const isHidden = panelCarrito.hasAttribute("hidden");
+      if (isHidden) {
+        panelCarrito.removeAttribute("hidden");
+        btnCarrito.setAttribute("aria-expanded", "true");
+        inputNombre.focus();
+      } else {
+        panelCarrito.setAttribute("hidden", "");
+        btnCarrito.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Cerrar carrito con botón
+    btnCerrarCarrito.addEventListener("click", () => {
+      panelCarrito.setAttribute("hidden", "");
+      btnCarrito.setAttribute("aria-expanded", "false");
+    });
+
+    // Enviar pedido por WhatsApp
+    btnEnviarWhatsApp.addEventListener("click", () => {
+      if (carrito.length === 0) {
+        alert("El carrito está vacío.");
+        return;
+      }
+      if (!inputNombre.value.trim() || !inputDireccion.value.trim()) {
+        alert("Por favor, ingresa tu nombre y dirección.");
+        return;
+      }
+
+      let mensaje = `*Pedido para:* ${inputNombre.value.trim()}\n`;
+      mensaje += `*Dirección:* ${inputDireccion.value.trim()}\n\n`;
+      mensaje += `*Pedido:*\n`;
+
+      carrito.forEach((item) => {
+        mensaje += `- ${item.cantidad} x ${item.nombre} = $${(item.precio * item.cantidad).toLocaleString()}\n`;
+      });
+
+      const total = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
+      mensaje += `\n*Total:* $${total.toLocaleString()}\n`;
+
+      if (inputObservaciones.value.trim()) {
+        mensaje += `\n*Observaciones:* ${inputObservaciones.value.trim()}\n`;
+      }
+
+      mensaje += `\n¡Gracias por tu pedido  !`;
+
+      const telefono = "543464547764"; // Número del bar, con código de país y sin signos
+      const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+
+      window.open(url, "_blank");
+    });
+
+    // Guardar carrito en localStorage
+    function guardarCarritoLocalStorage() {
+      localStorage.setItem("carritoBarSietesSoles", JSON.stringify(carrito));
+    }
+
+    // Cargar carrito desde localStorage
+    function cargarCarritoLocalStorage() {
+      const carritoGuardado = localStorage.getItem("carritoBarSietesSoles");
+      if (carritoGuardado) {
+        try {
+          carrito = JSON.parse(carritoGuardado);
+        } catch {
+          carrito = [];
+        }
+      }
+    }
+
+    // Mostrar u ocultar botón volver arriba según scroll
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        btnVolverArriba.style.display = "flex";
+      } else {
+        btnVolverArriba.style.display = "none";
+      }
+    });
+
+    // Volver arriba al hacer click
+    btnVolverArriba.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Inicialización
+    document.addEventListener("DOMContentLoaded", () => {
+      mostrarProductos();
+      cargarCarritoLocalStorage();
+      actualizarCarrito();
+    });
+  </script>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+</body>
+</html> 
